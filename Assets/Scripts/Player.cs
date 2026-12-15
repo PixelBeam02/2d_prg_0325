@@ -11,7 +11,7 @@ public class Player : MonoBehaviour
     private InputAction moveAction;
 
     [SerializeField]
-    private Vector2 moveVale;
+    private Vector2 moveValue;
 
     [SerializeField]
     private int moveSpeed;
@@ -35,13 +35,13 @@ public class Player : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        Move();
     }
 
     private void Move()
     {
-        moveVale = moveAction.ReadValue<Vector2>();
-        rb.linearVelocity = moveVale * moveSpeed;
+        moveValue = moveAction.ReadValue<Vector2>();
+        rb.linearVelocity = moveValue * moveSpeed;
     }
 }
 
