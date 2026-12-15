@@ -1,4 +1,5 @@
 using System;
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -42,6 +43,20 @@ public class Player : MonoBehaviour
     {
         moveValue = moveAction.ReadValue<Vector2>();
         rb.linearVelocity = moveValue * moveSpeed;
+
+        ClampPosition();
     }
+
+    private void ClampPosition()
+    {
+        Vector3 downLeft = MapManager.instance.TheMap.localBounds.min;
+        Vector3 topRight = MapManager.instance.TheMap.localBounds.max;
+
+        float ClampX = Mathf.Clamp(transform.position.x, downLeft.x, topRight.x);
+        float ClampY = Mathf.Clamp(transform.position.y, downLeft.y, topRight.y);
+
+        transform.position = new Vector3(ClampX, ClampY, 0f);
+    }
+    
 }
 
